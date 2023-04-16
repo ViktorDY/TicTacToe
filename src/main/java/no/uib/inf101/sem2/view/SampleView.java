@@ -79,6 +79,7 @@ public class SampleView extends JPanel {
       public void mousePressed(MouseEvent e) {
         mouseIsPressed = true;
         repaint();
+        new TicTacToeGUI();
       }
   
       @Override

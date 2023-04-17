@@ -12,13 +12,14 @@ import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
 
 
 public class TicTacToeGUI extends JFrame{
     private Container pane;
     private String currentPlayer;
     private JButton [][] board;
+    private JButton no_button = new JButton("No");
+    private JButton yes_button = new JButton("Yes");
     private boolean hasWinner;
     private JMenuBar menuBar;
     private JMenu menu;
@@ -38,6 +39,7 @@ public class TicTacToeGUI extends JFrame{
 
         currentPlayer = "x";
         board = new JButton [3][3];
+        
         hasWinner = false;
         initializeBoard();
         initializedMenuBar();
@@ -86,13 +88,13 @@ public class TicTacToeGUI extends JFrame{
             for(int j = 0; j<3; j++){
                 JButton btn = new JButton();
                 btn.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 100));
+                btn.setFocusable(false);
                 board[i][j] = btn;
                 btn.addActionListener(new ActionListener() {
 
                     @Override
                     public void actionPerformed(ActionEvent e){
-                        if(((JButton)e.getSource()).getText().equals("") &&
-                        hasWinner == false){
+                        if(((JButton)e.getSource()).getText().equals("")){
                             btn.setText(currentPlayer);
                             hasWinner();
                             togglePlayer();
@@ -112,36 +114,63 @@ public class TicTacToeGUI extends JFrame{
         }
     }
 
+    
+    
+    
     private void hasWinner(){
+        
+        Object[] options = {yes_button, no_button};
+    
+        yes_button.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e){
+                JOptionPane.getRootFrame().dispose();
+                resetBoard();
+            }
+        });
+    
+        no_button.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e){
+                System.exit(0);
+            }
+        });
         //horizontal check
         for(int i =0; i<3; i++){
             int j = 0;
             if(board[i][j].getText().equals(currentPlayer) && board[i][j+1].getText().equals(currentPlayer) && board[i][j+2].getText().equals(currentPlayer)){
-                JOptionPane.showMessageDialog(null, "Player " + currentPlayer + " has won.");
+                // JOptionPane.showMessageDialog(null, "Player " + currentPlayer + " has won.");
+                JOptionPane.showOptionDialog(null, "Player " + currentPlayer + " has won. Play again?", "Congratulations!",
+                0, 3,null, options, options[0]);
                 hasWinner = true;
             }
         }
-
+        
         //vertical check
         for(int i =0; i<3; i++){
             int j = 0;
 
             if(board[j][i].getText().equals(currentPlayer) && board[j+1][i].getText().equals(currentPlayer) && board[j+2][i].getText().equals(currentPlayer)){
-                JOptionPane.showMessageDialog(null, "Player " + currentPlayer + " has won.");
+                JOptionPane.showOptionDialog(null, "Player " + currentPlayer + " has won. Play again?", "Congratulations!",
+                JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE,null, options, options[0]);
                 hasWinner = true;
             }
         }
 
         //diagonal check
         if(board[0][0].getText().equals(currentPlayer) && board[1][1].getText().equals(currentPlayer) && board[2][2].getText().equals(currentPlayer)){
-            JOptionPane.showMessageDialog(null, "Player " + currentPlayer + " has won.");
+            JOptionPane.showOptionDialog(null, "Player " + currentPlayer + " has won. Play again?", "Congratulations!",
+            JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE,null, options, options[0]);
             hasWinner = true;
         } else if (board[2][0].getText().equals(currentPlayer) && board[1][1].getText().equals(currentPlayer) && board[0][2].getText().equals(currentPlayer)){
-            JOptionPane.showMessageDialog(null, "Player " + currentPlayer + " has won.");
+            JOptionPane.showOptionDialog(null, "Player " + currentPlayer + " has won. Play again?", "Congratulations!",
+            JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE,null, options, options[0]);
             hasWinner = true;
         }
 
         
     }
-
 }
+
+
+

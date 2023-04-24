@@ -1,32 +1,31 @@
 package no.uib.inf101.sem2.view;
 
-import javax.swing.JFrame;
-import javax.swing.JButton;
-import javax.swing.JMenu;
-import javax.swing.JMenuBar;
-import javax.swing.JMenuItem;
-import javax.swing.JOptionPane;
+import no.uib.inf101.sem2.grid.GameBoard;
 
 import java.awt.Container;
-import java.awt.Font;
 import java.awt.GridLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.util.ArrayList;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 
 
 public class TicTacToeGUI extends JFrame{
-    private Container pane;
-    private String currentPlayer;
-    private JButton [][] board;
-    private JButton no_button = new JButton("No");
-    private JButton yes_button = new JButton("Yes");
-    private boolean hasWinner;
-    private JMenuBar menuBar;
-    private JMenu menu;
-    private JMenuItem quit;
-    private JMenuItem newGame;
+    public Container pane;
+    public static String currentPlayer;
+    public boolean hasWinner;
+    public ArrayList<String> counter = new ArrayList<String>(8);
+    public JButton no_button = new JButton("No");
+    public JButton yes_button = new JButton("Yes");
+    public Object[] options = {yes_button, no_button};
 
-
+    private GameBoard gameBoard;
+     
+    /** Constructor method for creating an instance of TicTacToeGUI class. 
+     *  It initializes the instance variables, creates a game board using 
+     *  GameBoard class, sets the layout of the pane to a 3x3 grid and shows 
+     *  the window with specified dimensions and title. */
     public TicTacToeGUI(){
         super();
         pane = getContentPane();
@@ -38,75 +37,25 @@ public class TicTacToeGUI extends JFrame{
         setVisible(true);
 
         currentPlayer = "x";
-        board = new JButton [3][3];
-        
         hasWinner = false;
-        initializeBoard();
-        initializedMenuBar();
-        resetBoard();
+        gameBoard = new GameBoard(this);
         togglePlayer();
-
     }
 
-    private void initializedMenuBar(){
-        menuBar = new JMenuBar();
-        menu = new JMenu("Options");
-        newGame = new JMenuItem("New Game");
-        newGame.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e){
-                resetBoard();
-            }
-        });
-
-        quit = new JMenuItem("Quit");
-        quit.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e){
-                System.exit(0);
-            }
-        });
-
-        menu.add(newGame);
-        menu.add(quit);
-        menuBar.add(menu);
-        setJMenuBar(menuBar);
-    }
-
-    private void resetBoard(){
+    /**This method clears the counter ArrayList, sets the current player to "x",
+     * sets hasWinner to false, resets the GameBoard instance and sets the 
+     * current player to "x". */
+    public void resetBoard(){
+        counter.clear();
         currentPlayer = "x";
         hasWinner = false;
-        for(int i = 0; i<3; i++){
-            for(int j = 0; j<3; j++){
-                board[i][j].setText("");
-            }
-        }
+        gameBoard.resetBoard();
+        currentPlayer = "x";
     }
 
-    private void initializeBoard(){
-        for(int i = 0; i<3; i++){
-            for(int j = 0; j<3; j++){
-                JButton btn = new JButton();
-                btn.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 100));
-                btn.setFocusable(false);
-                board[i][j] = btn;
-                btn.addActionListener(new ActionListener() {
-
-                    @Override
-                    public void actionPerformed(ActionEvent e){
-                        if(((JButton)e.getSource()).getText().equals("")){
-                            btn.setText(currentPlayer);
-                            hasWinner();
-                            togglePlayer();
-                        }
-                    }  
-                });
-                pane.add(btn);
-            }
-        }
-    }
-
-    private void togglePlayer(){
+    /**This method switches the current player from "x" to "o" or vice versa,
+     * depending on which player's turn it currently is. */
+    public void togglePlayer(){
         if(currentPlayer.equals("x")){
             currentPlayer = "o";
         } else {
@@ -114,63 +63,20 @@ public class TicTacToeGUI extends JFrame{
         }
     }
 
+    /**This method calls the hasWinner() method of the GameBoard instance. */
+    public void hasWinner(){
+        gameBoard.hasWinner();
+    }
     
-    
-    
-    private void hasWinner(){
-        
-        Object[] options = {yes_button, no_button};
-    
-        yes_button.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e){
-                JOptionPane.getRootFrame().dispose();
-                resetBoard();
-            }
-        });
-    
-        no_button.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e){
-                System.exit(0);
-            }
-        });
-        //horizontal check
-        for(int i =0; i<3; i++){
-            int j = 0;
-            if(board[i][j].getText().equals(currentPlayer) && board[i][j+1].getText().equals(currentPlayer) && board[i][j+2].getText().equals(currentPlayer)){
-                // JOptionPane.showMessageDialog(null, "Player " + currentPlayer + " has won.");
-                JOptionPane.showOptionDialog(null, "Player " + currentPlayer + " has won. Play again?", "Congratulations!",
-                0, 3,null, options, options[0]);
-                hasWinner = true;
-            }
-        }
-        
-        //vertical check
-        for(int i =0; i<3; i++){
-            int j = 0;
-
-            if(board[j][i].getText().equals(currentPlayer) && board[j+1][i].getText().equals(currentPlayer) && board[j+2][i].getText().equals(currentPlayer)){
-                JOptionPane.showOptionDialog(null, "Player " + currentPlayer + " has won. Play again?", "Congratulations!",
-                JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE,null, options, options[0]);
-                hasWinner = true;
-            }
-        }
-
-        //diagonal check
-        if(board[0][0].getText().equals(currentPlayer) && board[1][1].getText().equals(currentPlayer) && board[2][2].getText().equals(currentPlayer)){
-            JOptionPane.showOptionDialog(null, "Player " + currentPlayer + " has won. Play again?", "Congratulations!",
+    /**This method shows a pop-up message with the name of the player who won 
+     * and asks if the players want to play again. */
+    public void showWinner(){
+        JOptionPane.showOptionDialog(null, "Player " + currentPlayer + " has won. Play again?", "Congratulations!",
             JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE,null, options, options[0]);
-            hasWinner = true;
-        } else if (board[2][0].getText().equals(currentPlayer) && board[1][1].getText().equals(currentPlayer) && board[0][2].getText().equals(currentPlayer)){
-            JOptionPane.showOptionDialog(null, "Player " + currentPlayer + " has won. Play again?", "Congratulations!",
-            JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE,null, options, options[0]);
-            hasWinner = true;
-        }
-
-        
+    }
+    
+    /**This method terminates the game and closes the window. */
+    public void exitGame(){
+        System.exit(0);
     }
 }
-
-
-

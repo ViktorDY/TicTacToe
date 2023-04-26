@@ -41,10 +41,10 @@ public class TicTacToeTests {
   void testInitializeBoard() {
     TicTacToeGUI gui = new TicTacToeGUI();
     GameBoard game = new GameBoard(gui);
-    game.initializeBoard();
+    gui.initializeBoard();
       for(int i = 0; i < 3; i++) {
           for(int j = 0; j < 3; j++) {
-              JButton button = game.board[i][j];
+              JButton button = gui.board[i][j];
               assertNotNull(button);
               assertEquals(button.getFont(), new Font(Font.SANS_SERIF, Font.BOLD, 100));
               assertEquals(button.isFocusable(), false);
@@ -103,9 +103,9 @@ public class TicTacToeTests {
   public void testHorizontalCheck() {
     TicTacToeGUI gui = new TicTacToeGUI();
     GameBoard game = new GameBoard(gui);
-    game.board[0][0].setText("x");
-    game.board[0][1].setText("x");
-    game.board[0][2].setText("x");
+    gui.board[0][0].setText("x");
+    gui.board[0][1].setText("x");
+    gui.board[0][2].setText("x");
     gui.currentPlayer = "x";
     game.HorizontalCheck();
     boolean expectedHasWinner = true;
@@ -121,9 +121,9 @@ public class TicTacToeTests {
   public void testVerticalCheck() {
     TicTacToeGUI gui = new TicTacToeGUI();
     GameBoard game = new GameBoard(gui);
-    game.board[0][0].setText("o");
-    game.board[1][0].setText("o");
-    game.board[2][0].setText("o");
+    gui.board[0][0].setText("o");
+    gui.board[1][0].setText("o");
+    gui.board[2][0].setText("o");
     gui.currentPlayer = "o";
     game.VerticalCheck();
     boolean expectedHasWinner = true;
@@ -139,9 +139,9 @@ public class TicTacToeTests {
   public void testDiagonalCheck() {
     TicTacToeGUI gui = new TicTacToeGUI();
     GameBoard game = new GameBoard(gui);
-    game.board[0][0].setText("x");
-    game.board[1][1].setText("x");
-    game.board[2][2].setText("x");
+    gui.board[0][0].setText("x");
+    gui.board[1][1].setText("x");
+    gui.board[2][2].setText("x");
     gui.currentPlayer = "x";
     game.DiagonalCheck();
     boolean expectedHasWinner = true;
@@ -156,15 +156,15 @@ public class TicTacToeTests {
   public void testNoWinner() {
     TicTacToeGUI gui = new TicTacToeGUI();
     GameBoard game = new GameBoard(gui);
-    game.board[0][0].setText("o");
-    game.board[0][1].setText("x");
-    game.board[0][2].setText("o");
-    game.board[1][0].setText("x");
-    game.board[1][1].setText("o");
-    game.board[1][2].setText("x");
-    game.board[2][0].setText("x");
-    game.board[2][1].setText("o");
-    game.board[2][2].setText("x");
+    gui.board[0][0].setText("o");
+    gui.board[0][1].setText("x");
+    gui.board[0][2].setText("o");
+    gui.board[1][0].setText("x");
+    gui.board[1][1].setText("o");
+    gui.board[1][2].setText("x");
+    gui.board[2][0].setText("x");
+    gui.board[2][1].setText("o");
+    gui.board[2][2].setText("x");
     game.noWinner();
     boolean expectedHasWinner = false;
     assertEquals(expectedHasWinner, gui.hasWinner);
